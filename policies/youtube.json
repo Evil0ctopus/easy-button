@@ -1,7 +1,0 @@
-{
-  "HomepageLocation": "https://www.youtube.com/",
-  "RestoreOnStartup": 4,
-  "RestoreOnStartupURLs": ["https://www.youtube.com/"],
-  "PasswordManagerEnabled": false,
-  "DefaultBrowserSettingEnabled": false
-}

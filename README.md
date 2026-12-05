@@ -1,35 +1,30 @@
 # Easy Button
 
-Isolated remote browsers you control from any device. Each service runs in its own Docker container on a host you own ([Neko](https://github.com/m1k1o/neko), Chrome, WebRTC). Your viewing device only receives video and audio and sends keyboard and mouse input, so nothing runs or is stored on it.
-
-| Service | Port | Browser profile |
-|---------|------|-----------------|
-| Launcher page | 8080 | none |
-| YouTube | 8081 | persistent volume `youtube-profile` |
-| Netflix | 8082 | persistent volume `netflix-profile` |
+A remote Chrome you open from any device. Log in, and you're in a full browser with YouTube and Netflix tabs ready: search, watch, done. It runs in Docker on a host you own ([Neko](https://github.com/m1k1o/neko), WebRTC), so your viewing device only receives video and audio and sends keyboard and mouse input. Nothing runs or is stored on it.
 
 ## Run
 
-Needs Docker with Compose on the host.
+On the host (needs Docker with Compose):
 
 ```
-cp .env.example .env     # set HOST_IP, passwords, BIND
-docker compose up -d
+./start.sh
 ```
 
-Open `http://<host>:8080/`, pick a service, and log in as `neko` with `USER_PASSWORD`. Sign in to YouTube or Netflix once; the profile persists across restarts.
+It asks for a password once, finds the host's address (Tailscale if present, otherwise LAN), and starts the browser. Then, from any device:
+
+1. Open the address it prints (`http://<host>:8080`).
+2. Log in as `neko` with your password.
+3. Click the video to take control. Search YouTube or Netflix.
+
+Sign in to YouTube and Netflix once; the profile is kept across restarts.
 
 ## Remote access
 
-Do not expose these ports to the open internet: the Neko login is the only protection, and each session is a full browser.
-
-- **Tailscale (recommended):** set `HOST_IP` and `BIND` to the host's Tailscale IP and use the same address from your devices.
-- **LAN only:** set both to the host's LAN IP.
-- WebRTC media uses UDP ports 52000-52050 (YouTube) and 52100-52150 (Netflix). Tunnels that proxy only HTTP (for example Cloudflare Tunnel) carry the control page but not this media. Use Tailscale or a TURN server for those.
+Don't expose port 8080 or UDP 52000-52100 to the open internet: the login is the only protection and each session is a full browser. Use Tailscale (recommended) or stay on your LAN. HTTP-only tunnels such as Cloudflare Tunnel carry the page but not the WebRTC media.
 
 ## Notes
 
-- Netflix needs Widevine. The Chrome image provides software Widevine, which Netflix limits to lower resolutions than a hardware-DRM device.
+- Netflix needs Widevine. The Chrome image provides software Widevine, which Netflix limits to lower resolutions than hardware DRM.
 - Streaming services' terms apply to your use. This project only runs a normal browser.
-- Planned: a "Home PC" entry using Neko's Remmina (RDP/VNC) image.
+- Planned: a "Home PC" option using Neko's Remmina (RDP/VNC) image.
 - Not yet tested on a live host.
