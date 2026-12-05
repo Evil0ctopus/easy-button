@@ -1,0 +1,7 @@
+{
+  "HomepageLocation": "https://www.netflix.com/",
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": ["https://www.netflix.com/"],
+  "PasswordManagerEnabled": false,
+  "DefaultBrowserSettingEnabled": false
+}

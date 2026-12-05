@@ -1,0 +1,50 @@
+# Easy Button: isolated remote browsers streamed to any device over WebRTC.
+# Nothing runs on the viewing device; it only receives video/audio and sends input.
+x-neko: &neko
+  image: ghcr.io/m1k1o/neko/google-chrome:3.2.0 # Chrome image ships Widevine for Netflix
+  restart: unless-stopped
+  shm_size: "2gb"
+  cap_add: [SYS_ADMIN]
+  security_opt: ["seccomp:unconfined"] # required by Chrome's sandbox inside Docker
+  environment: &neko-env
+    NEKO_DESKTOP_SCREEN: ${SCREEN:-1920x1080@30}
+    NEKO_WEBRTC_NAT1TO1: ${HOST_IP:?Set HOST_IP in .env to the address your viewing device uses to reach this host}
+    NEKO_MEMBER_MULTIUSER_USER_PASSWORD: ${USER_PASSWORD:?Set USER_PASSWORD in .env}
+    NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+
+services:
+  youtube:
+    <<: *neko
+    ports:
+      - "${BIND:-127.0.0.1}:8081:8080"
+      - "${BIND:-127.0.0.1}:52000-52050:52000-52050/udp"
+    environment:
+      <<: *neko-env
+      NEKO_WEBRTC_EPR: 52000-52050
+    volumes:
+      - youtube-profile:/home/neko/.config/google-chrome
+      - ./policies/youtube.json:/etc/opt/chrome/policies/managed/easy-button.json:ro
+
+  netflix:
+    <<: *neko
+    ports:
+      - "${BIND:-127.0.0.1}:8082:8080"
+      - "${BIND:-127.0.0.1}:52100-52150:52100-52150/udp"
+    environment:
+      <<: *neko-env
+      NEKO_WEBRTC_EPR: 52100-52150
+    volumes:
+      - netflix-profile:/home/neko/.config/google-chrome
+      - ./policies/netflix.json:/etc/opt/chrome/policies/managed/easy-button.json:ro
+
+  launcher:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${BIND:-127.0.0.1}:8080:80"
+    volumes:
+      - ./launcher:/usr/share/caddy:ro
+
+volumes:
+  youtube-profile:
+  netflix-profile:

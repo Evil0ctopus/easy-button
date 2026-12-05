@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Easy Button</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0f14; color: #e8eef6; font-family: system-ui, sans-serif; }
+    main { text-align: center; padding: 1rem; }
+    h1 { margin: 0 0 .25rem; }
+    p { color: #a7b6c9; margin: 0 0 1.5rem; }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    a { display: block; padding: 1.5rem 2.5rem; border-radius: 12px; border: 1px solid #334155; background: #161e28; color: inherit; text-decoration: none; font-size: 1.25rem; font-weight: 600; }
+    a:hover, a:focus-visible { border-color: #22d3ee; outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Easy Button</h1>
+    <p>Pick a remote browser. It runs on the host, not on this device.</p>
+    <div class="row">
+      <a id="youtube" href="#">YouTube</a>
+      <a id="netflix" href="#">Netflix</a>
+    </div>
+  </main>
+  <script>
+    document.getElementById("youtube").href = location.protocol + "//" + location.hostname + ":8081/";
+    document.getElementById("netflix").href = location.protocol + "//" + location.hostname + ":8082/";
+  </script>
+</body>
+</html>
