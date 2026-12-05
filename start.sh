@@ -6,6 +6,9 @@ cd "$(dirname "$0")"
 if [ ! -f .env ]; then
   if command -v tailscale >/dev/null 2>&1 && tailscale ip -4 >/dev/null 2>&1; then
     host_ip="$(tailscale ip -4 | head -n1)"
+  elif [ "${1:-}" = "--public" ]; then
+    # Cloud VM without Tailscale: use the public address. Pick a long password.
+    host_ip="$(curl -fsS https://api.ipify.org)"
   else
     host_ip="$(hostname -I | awk '{print $1}')"
   fi

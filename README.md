@@ -20,6 +20,8 @@ Sign in to YouTube and Netflix once; the profile is kept across restarts.
 
 ## Remote access
 
+If the home machine is down, see [CLOUD.md](CLOUD.md) for a free Oracle Cloud backup.
+
 Don't expose port 8080 or UDP 52000-52100 to the open internet: the login is the only protection and each session is a full browser. Use Tailscale (recommended) or stay on your LAN. HTTP-only tunnels such as Cloudflare Tunnel carry the page but not the WebRTC media.
 
 ## Notes
