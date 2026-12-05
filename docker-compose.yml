@@ -1,0 +1,25 @@
+# Easy Button: one isolated Chrome streamed to any device over WebRTC.
+# Nothing runs on the viewing device; it only receives video/audio and sends input.
+services:
+  browser:
+    image: ghcr.io/m1k1o/neko/google-chrome:3.2.0 # Chrome image ships Widevine for Netflix
+    restart: unless-stopped
+    shm_size: "2gb"
+    cap_add: [SYS_ADMIN]
+    security_opt: ["seccomp:unconfined"] # required by Chrome's sandbox inside Docker
+    ports:
+      - "${BIND:-0.0.0.0}:8080:8080"
+      - "${BIND:-0.0.0.0}:52000-52100:52000-52100/udp"
+    environment:
+      NEKO_DESKTOP_SCREEN: ${SCREEN:-1920x1080@30}
+      NEKO_WEBRTC_EPR: 52000-52100
+      NEKO_WEBRTC_NAT1TO1: ${HOST_IP:?Run ./start.sh or set HOST_IP in .env}
+      NEKO_MEMBER_MULTIUSER_USER_PASSWORD: ${PASSWORD:?Run ./start.sh or set PASSWORD in .env}
+      NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-${PASSWORD}}
+      NEKO_SESSION_IMPLICIT_HOSTING: "true" # click the video and you are in control
+    volumes:
+      - profile:/home/neko/.config/google-chrome # keeps your YouTube/Netflix logins
+      - ./policies/easy-button.json:/etc/opt/chrome/policies/managed/easy-button.json:ro
+
+volumes:
+  profile:

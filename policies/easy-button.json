@@ -1,0 +1,15 @@
+{
+  "HomepageLocation": "https://www.google.com/",
+  "ShowHomeButton": true,
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": ["https://www.youtube.com/", "https://www.netflix.com/"],
+  "BookmarkBarEnabled": true,
+  "ManagedBookmarks": [
+    { "toplevel_name": "Easy Button" },
+    { "name": "YouTube", "url": "https://www.youtube.com/" },
+    { "name": "Netflix", "url": "https://www.netflix.com/" },
+    { "name": "Google", "url": "https://www.google.com/" }
+  ],
+  "PasswordManagerEnabled": false,
+  "DefaultBrowserSettingEnabled": false
+}
